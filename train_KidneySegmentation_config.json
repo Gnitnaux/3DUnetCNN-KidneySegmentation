@@ -1,0 +1,3000 @@
+{
+    "model": {
+        "name": "DynUNet",
+        "in_channels": 1,
+        "out_channels": 4,
+        "spatial_dims": 3,
+        "deep_supervision": false,
+        "strides": [
+            [
+                1,
+                1,
+                1
+            ],
+            [
+                2,
+                2,
+                2
+            ],
+            [
+                2,
+                2,
+                2
+            ],
+            [
+                2,
+                2,
+                2
+            ],
+            [
+                2,
+                2,
+                2
+            ],
+            [
+                2,
+                2,
+                2
+            ]
+        ],
+        "filters": [
+            64,
+            96,
+            128,
+            192,
+            256,
+            384
+        ],
+        "kernel_size": [
+            [
+                3,
+                3,
+                3
+            ],
+            [
+                3,
+                3,
+                3
+            ],
+            [
+                3,
+                3,
+                3
+            ],
+            [
+                3,
+                3,
+                3
+            ],
+            [
+                3,
+                3,
+                3
+            ],
+            [
+                3,
+                3,
+                3
+            ]
+        ],
+        "upsample_kernel_size": [
+            [
+                2,
+                2,
+                2
+            ],
+            [
+                2,
+                2,
+                2
+            ],
+            [
+                2,
+                2,
+                2
+            ],
+            [
+                2,
+                2,
+                2
+            ],
+            [
+                2,
+                2,
+                2
+            ]
+        ]
+    },
+    "optimizer": {
+        "name": "Adam",
+        "lr": 0.0001
+    },
+    "loss": {
+        "name": "DiceLoss",
+        "include_background": true,
+        "sigmoid": false,
+        "softmax": true
+    },
+    "cross_validation": {
+        "n_folds": 5,
+        "random_seed": 25
+    },
+    "scheduler": {
+        "name": "ReduceLROnPlateau",
+        "patience": 10,
+        "factor": 0.5,
+        "min_lr": 1e-08
+    },
+    "dataset": {
+        "name": "SegmentationDataset",
+        "desired_shape": [
+            128,
+            128,
+            128
+        ],
+        "labels": [
+            0,
+            1,
+            2,
+            3
+        ],
+        "setup_label_hierarchy": false,
+        "normalization": "NormalizeIntensityD",
+        "normalization_kwargs": {
+            "channel_wise": true,
+            "nonzero": true
+        },
+        "resample": true,
+        "crop_foreground": true
+    },
+    "training": {
+        "batch_size": 1,
+        "validation_batch_size": 1,
+        "amp": true,
+        "early_stopping_patience": 20,
+        "n_epochs": 300,
+        "save_every_n_epochs": null,
+        "save_last_n_models": null,
+        "save_best": true
+    },
+    "training_filenames": [
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\02E3NV1.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\02E3NV1.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\02XO2FB.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\02XO2FB.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\07G7Z18.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\07G7Z18.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\07NHIMS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\07NHIMS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0CYSEZP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0CYSEZP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0DB6FUO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0DB6FUO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0DHOWBR.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0DHOWBR.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0FHR8OU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0FHR8OU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0L607VN.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0L607VN.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0P2Z7OC.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0P2Z7OC.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0SIL8HI.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0SIL8HI.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0U66BK8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0U66BK8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\0UTDU7O.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\0UTDU7O.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\10VPLAJ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\10VPLAJ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\15FRDBL.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\15FRDBL.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\16XIFUF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\16XIFUF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\181M2R0.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\181M2R0.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1FHHHBF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1FHHHBF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1GA00BJ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1GA00BJ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1GQG4NB.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1GQG4NB.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1JYOUMA.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1JYOUMA.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1MXQV2F.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1MXQV2F.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1OV7SDU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1OV7SDU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1Q4ORZ3.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1Q4ORZ3.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1WL5Q0N.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1WL5Q0N.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\1XYGGYY.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\1XYGGYY.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\25G6SVM.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\25G6SVM.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2CFAB0E.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2CFAB0E.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2DBY890.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2DBY890.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2HUP7RM.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2HUP7RM.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2NCZOHI.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2NCZOHI.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2PWAP97.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2PWAP97.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2PX01OZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2PX01OZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2R2QY25.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2R2QY25.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2WFZNFR.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2WFZNFR.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2XUYHPB.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2XUYHPB.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2Z05HCQ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2Z05HCQ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2Z6JXD4.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2Z6JXD4.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\2ZPQLL9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\2ZPQLL9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\32KS789.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\32KS789.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3603QA2.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3603QA2.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3A213WH.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3A213WH.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3BEDMJO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3BEDMJO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3CIMGCD.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3CIMGCD.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3CS348V.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3CS348V.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3H6K61K.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3H6K61K.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3JSKPZW.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3JSKPZW.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3XTRFH7.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3XTRFH7.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3Y2QC8T.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3Y2QC8T.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3YE8HTM.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3YE8HTM.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\3ZO9W9M.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\3ZO9W9M.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\45TI07U.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\45TI07U.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\45VTK5E.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\45VTK5E.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4ET4OU4.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4ET4OU4.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4FW8XSS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4FW8XSS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4MLA2MO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4MLA2MO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4OBOY8F.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4OBOY8F.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4QB9NGU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4QB9NGU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4QCP2KK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4QCP2KK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4QNNHMF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4QNNHMF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4TXUGL8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4TXUGL8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4U7ZVV3.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4U7ZVV3.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4UVW3G7.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4UVW3G7.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\4XCGE9M.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\4XCGE9M.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\52SU26U.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\52SU26U.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\54FJKBV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\54FJKBV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\54LUA9B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\54LUA9B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\552EVXD.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\552EVXD.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\56644XG.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\56644XG.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\56V9M21.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\56V9M21.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\5DX3Q9J.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\5DX3Q9J.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\5FJ5B38.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\5FJ5B38.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\5IXBGS8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\5IXBGS8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\5JHTES6.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\5JHTES6.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\619FUEZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\619FUEZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\61ESJFR.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\61ESJFR.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\62WQX2O.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\62WQX2O.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\63RKGTC.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\63RKGTC.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\68UQ7XZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\68UQ7XZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\6FRBABA.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\6FRBABA.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\6HGEVQF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\6HGEVQF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\6K83W8C.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\6K83W8C.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\6NFO2KF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\6NFO2KF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\6NY3O7Y.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\6NY3O7Y.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\6QWCR1D.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\6QWCR1D.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\6TNL62E.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\6TNL62E.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\752PTHE.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\752PTHE.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\75W98L3.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\75W98L3.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\7ADOUIR.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\7ADOUIR.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\7AVZTMV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\7AVZTMV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\7GSNIDR.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\7GSNIDR.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\7ISU6PI.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\7ISU6PI.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\7NLJV70.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\7NLJV70.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\7T6YGYU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\7T6YGYU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\82O58VK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\82O58VK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\88LCTYW.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\88LCTYW.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\8H2PNQN.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\8H2PNQN.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\8IYNYYO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\8IYNYYO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\8QA5VCV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\8QA5VCV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\8UGLP0X.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\8UGLP0X.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\8WO466Z.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\8WO466Z.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\91EPFDO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\91EPFDO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\96LXNBD.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\96LXNBD.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\97HO6XX.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\97HO6XX.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9D6YV0T.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9D6YV0T.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9DYM0EV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9DYM0EV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9FBKMER.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9FBKMER.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9HIR355.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9HIR355.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9RGARWZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9RGARWZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9RS3K3A.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9RS3K3A.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9U65E9B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9U65E9B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9V0QCSX.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9V0QCSX.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\9YDNBNB.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\9YDNBNB.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\A1097O9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\A1097O9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\A1J7JSZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\A1J7JSZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\A3OM9P4.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\A3OM9P4.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\A5B146W.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\A5B146W.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\A6BJCOL.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\A6BJCOL.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\A7XPQYD.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\A7XPQYD.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\AD0OC3G.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\AD0OC3G.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\AFMGR39.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\AFMGR39.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\AV16818.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\AV16818.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\AXRSA2C.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\AXRSA2C.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\AYW0WAL.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\AYW0WAL.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\B2A1X8L.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\B2A1X8L.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\B9GYYP6.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\B9GYYP6.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\BDQNSKG.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\BDQNSKG.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\BIPPR4L.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\BIPPR4L.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\BKIHXDZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\BKIHXDZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\BMI1PMS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\BMI1PMS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\BPJW452.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\BPJW452.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\BSL7B8B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\BSL7B8B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\BTRIOBF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\BTRIOBF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\BYQIEHG.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\BYQIEHG.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\C62ZJ01.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\C62ZJ01.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\C6PP280.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\C6PP280.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\CDD2YNU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\CDD2YNU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\CMWAVYE.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\CMWAVYE.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\COGBDTQ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\COGBDTQ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\CSOLTFN.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\CSOLTFN.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\CUGKFIZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\CUGKFIZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\CYYZ7BB.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\CYYZ7BB.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\D3S5Z6G.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\D3S5Z6G.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\DHC5M85.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\DHC5M85.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\DN6NZ2H.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\DN6NZ2H.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\E64OU6S.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\E64OU6S.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\E7O8KGJ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\E7O8KGJ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\EBG4EDF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\EBG4EDF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ECIKEZP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ECIKEZP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\EDMLWCX.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\EDMLWCX.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\EFQWNT1.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\EFQWNT1.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\EOVBYX7.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\EOVBYX7.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\EUSIDV6.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\EUSIDV6.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\FKAB38X.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\FKAB38X.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\FRJ8OEP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\FRJ8OEP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\FSV2SUG.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\FSV2SUG.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\FTELSXW.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\FTELSXW.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\FTSTCUK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\FTSTCUK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\FY37KK9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\FY37KK9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\FZQDDKN.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\FZQDDKN.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\G1GKZ1B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\G1GKZ1B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GBD6GBP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GBD6GBP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GBVJCLH.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GBVJCLH.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GCSBDHW.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GCSBDHW.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GILPPSS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GILPPSS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GJTDQMT.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GJTDQMT.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GL73SY6.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GL73SY6.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GL7UIZV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GL7UIZV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GNT5UI4.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GNT5UI4.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GODJHW5.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GODJHW5.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GOG3QQV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GOG3QQV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\GPTJI1Z.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\GPTJI1Z.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\H3U3ZTD.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\H3U3ZTD.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\HDLQV7W.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\HDLQV7W.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\HHQ8J0I.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\HHQ8J0I.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\HJEAP7B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\HJEAP7B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\HLWH2PS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\HLWH2PS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\HND2MOK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\HND2MOK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\HRKMLGD.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\HRKMLGD.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\HSGJT6O.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\HSGJT6O.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\HSQ6X91.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\HSQ6X91.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\I0IXWJL.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\I0IXWJL.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\I1JKBIK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\I1JKBIK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\I3J5ACH.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\I3J5ACH.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\I56ZEE1.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\I56ZEE1.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\I693EFZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\I693EFZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\I6B36IA.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\I6B36IA.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\I6Q8CVN.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\I6Q8CVN.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\I96HJVY.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\I96HJVY.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\IFCKVR9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\IFCKVR9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\IG3OYOU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\IG3OYOU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\IJ8PK3F.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\IJ8PK3F.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\IN9SBG2.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\IN9SBG2.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\INI2SA1.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\INI2SA1.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\IOOBOJO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\IOOBOJO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ISJ8OY3.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ISJ8OY3.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ITIA2ZD.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ITIA2ZD.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\IWNA0LP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\IWNA0LP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\IZZ46O3.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\IZZ46O3.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\J0SW7UA.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\J0SW7UA.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\J32FX6M.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\J32FX6M.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\J39JWV8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\J39JWV8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\J8EZW7R.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\J8EZW7R.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\JAV7EYO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\JAV7EYO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\JET8E4B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\JET8E4B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\JL5E2Y5.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\JL5E2Y5.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\JNXEGKK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\JNXEGKK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\JSY29WT.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\JSY29WT.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\JU42WG1.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\JU42WG1.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\JWHCB3X.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\JWHCB3X.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\K4ZBNV8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\K4ZBNV8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KBS736L.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KBS736L.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KFUSIT3.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KFUSIT3.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KG57RPQ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KG57RPQ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KHESU4Q.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KHESU4Q.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KJ94Z6I.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KJ94Z6I.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KMDOTWK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KMDOTWK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KQ7C9ZV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KQ7C9ZV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KUZBGDT.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KUZBGDT.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\KVIBXQN.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\KVIBXQN.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\L72WIRU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\L72WIRU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\LD2IN40.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\LD2IN40.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\LMA0DWS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\LMA0DWS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\LQVBQT4.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\LQVBQT4.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\LXQ4LAN.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\LXQ4LAN.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\M2A090P.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\M2A090P.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\M2T14UW.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\M2T14UW.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\M3F9XKG.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\M3F9XKG.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MCJ0ZZV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MCJ0ZZV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MGB10RI.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MGB10RI.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MH9QEFI.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MH9QEFI.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MHONEL2.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MHONEL2.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MIRGXEW.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MIRGXEW.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MMKNFMM.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MMKNFMM.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MP7NP2U.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MP7NP2U.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MPHMG6O.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MPHMG6O.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MQUFMMR.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MQUFMMR.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MSJDEJ8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MSJDEJ8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MU2TMB6.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MU2TMB6.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\MUTNVDE.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\MUTNVDE.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\N1GQFQ2.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\N1GQFQ2.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\N2O8AMQ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\N2O8AMQ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\N5HTGUS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\N5HTGUS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\N9HB80D.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\N9HB80D.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NCW988G.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NCW988G.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NETZ1I2.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NETZ1I2.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NJJHCVF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NJJHCVF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NJNE2VO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NJNE2VO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NLYLJLN.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NLYLJLN.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NM6K5RA.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NM6K5RA.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NMOTB3R.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NMOTB3R.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NOAMBIL.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NOAMBIL.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NPXF9XO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NPXF9XO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NQADRTV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NQADRTV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NQXKN4B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NQXKN4B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NV5EOWZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NV5EOWZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\NV83F0C.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\NV83F0C.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\O2ZQF1W.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\O2ZQF1W.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\O8TPVB8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\O8TPVB8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OBL6C9U.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OBL6C9U.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OBUUF3Y.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OBUUF3Y.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OFH70SE.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OFH70SE.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OFKJ3QG.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OFKJ3QG.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OL1JWM7.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OL1JWM7.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OL9ZKX0.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OL9ZKX0.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OPZ23JX.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OPZ23JX.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OQ4O7MC.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OQ4O7MC.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OVCS4HP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OVCS4HP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OWJFSR4.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OWJFSR4.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\OX7BE5M.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\OX7BE5M.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\P13IJX8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\P13IJX8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\P4SP8AX.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\P4SP8AX.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\P5UWH2J.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\P5UWH2J.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\PCO9ECR.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\PCO9ECR.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\PKZNLIJ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\PKZNLIJ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\PLUSI8O.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\PLUSI8O.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\PQKFAQB.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\PQKFAQB.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\PQS18M8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\PQS18M8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Q1A0H26.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Q1A0H26.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Q3P43FH.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Q3P43FH.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Q5HS164.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Q5HS164.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Q6TYU6B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Q6TYU6B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Q9EP33R.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Q9EP33R.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Q9W29RP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Q9W29RP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\QANFE46.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\QANFE46.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\QEDZP4P.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\QEDZP4P.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\QFXN8HI.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\QFXN8HI.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\QIMUCYP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\QIMUCYP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\QV3JKB1.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\QV3JKB1.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\QXE7FW4.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\QXE7FW4.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\QZ1BJ08.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\QZ1BJ08.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\R032AOU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\R032AOU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\R31KYT9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\R31KYT9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\R7IIGD8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\R7IIGD8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\RDDI3IF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\RDDI3IF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\RMLZETC.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\RMLZETC.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\RNKN08W.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\RNKN08W.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\RRV9RWE.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\RRV9RWE.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\RTVTNZM.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\RTVTNZM.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\RULWMGF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\RULWMGF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\RVGE6OO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\RVGE6OO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\S05C8OT.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\S05C8OT.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\S1FNY2I.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\S1FNY2I.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\S3C6CR9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\S3C6CR9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\S79BZRU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\S79BZRU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\S82LEA2.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\S82LEA2.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\SCPED6N.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\SCPED6N.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\SFYETF1.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\SFYETF1.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\SHWX448.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\SHWX448.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\SPS0R3E.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\SPS0R3E.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\SRWI7VU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\SRWI7VU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\STV1UKS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\STV1UKS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\SUU9GP9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\SUU9GP9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\SZER09H.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\SZER09H.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\T0RESN4.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\T0RESN4.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\T4E3XPU.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\T4E3XPU.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\T65PDWB.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\T65PDWB.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\T9SZBAH.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\T9SZBAH.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\TGEBH7O.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\TGEBH7O.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\TIG7J32.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\TIG7J32.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\TIPAS2T.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\TIPAS2T.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\TJONUSJ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\TJONUSJ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\TKPVV7L.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\TKPVV7L.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\TV89BNZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\TV89BNZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\TVM0OX5.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\TVM0OX5.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\TZSY3XM.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\TZSY3XM.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\U0CQHTZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\U0CQHTZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\U133LVI.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\U133LVI.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\UCLPV2K.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\UCLPV2K.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\UCNLDR1.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\UCNLDR1.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\UEVF3CT.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\UEVF3CT.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\UG7CDL0.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\UG7CDL0.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\UGH8FHO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\UGH8FHO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\UKOIGWR.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\UKOIGWR.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\V49KZFQ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\V49KZFQ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\V6AFVCD.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\V6AFVCD.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VCF5VCF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VCF5VCF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VD8MT07.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VD8MT07.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VHSG827.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VHSG827.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VKFGQEW.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VKFGQEW.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VOGMI8C.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VOGMI8C.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VPD0XFV.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VPD0XFV.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VQ6GN4J.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VQ6GN4J.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VSD6EA9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VSD6EA9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VSL7MVK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VSL7MVK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VSLHRDJ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VSLHRDJ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\VTMG5O3.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\VTMG5O3.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\W3A038Z.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\W3A038Z.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\W62L49O.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\W62L49O.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WGKYG6V.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WGKYG6V.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WH2JB01.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WH2JB01.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WJMO1VF.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WJMO1VF.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WNXNV8J.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WNXNV8J.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WO1XHKP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WO1XHKP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WT4XHPH.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WT4XHPH.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WW9H0NM.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WW9H0NM.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WXEL9IS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WXEL9IS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\WZOMANG.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\WZOMANG.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\X6WHIRW.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\X6WHIRW.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\X8DJA3R.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\X8DJA3R.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XFVLK66.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XFVLK66.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XJOT8VI.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XJOT8VI.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XMOZEHQ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XMOZEHQ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XNTI71B.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XNTI71B.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XPAN2YQ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XPAN2YQ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XQ9S0ZZ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XQ9S0ZZ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XRB889O.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XRB889O.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XUJYG4W.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XUJYG4W.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XUQ9IPP.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XUQ9IPP.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XV33OAX.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XV33OAX.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\XXO2GYO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\XXO2GYO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Y0J7LWK.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Y0J7LWK.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Y36YCK6.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Y36YCK6.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Y3X5321.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Y3X5321.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\YB2PKLO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\YB2PKLO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\YDZ14VJ.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\YDZ14VJ.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\YE6GMAM.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\YE6GMAM.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\YEJYPSS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\YEJYPSS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\YKGKBF8.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\YKGKBF8.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Z1DS4T9.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Z1DS4T9.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Z7RUXZ6.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Z7RUXZ6.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\Z8QBMYA.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\Z8QBMYA.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZBHW2YS.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZBHW2YS.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZFC216L.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZFC216L.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZFDSCVO.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZFDSCVO.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZGLQ14J.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZGLQ14J.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZIXHQC2.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZIXHQC2.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZMXE79L.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZMXE79L.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZQYCB1L.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZQYCB1L.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZSCIR15.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZSCIR15.nii.gz"
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTr\\ZVRQF2Y.nii.gz"
+            ],
+            "label": "kidney_segdata\\labelsTr\\ZVRQF2Y.nii.gz"
+        }
+    ],
+    "validation_filenames": [
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\0KLT593.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\0Z35HLP.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\198FHJN.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\2HY6CZD.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\313RFZG.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\32PWOTM.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\3J1W71W.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\3YKXY2U.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\5AGI4LX.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\5CCUJKU.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\5OWVW6F.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\5Q4SH6F.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\5RP9B44.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\60BEG9Q.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\6755FD6.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\6IA9RC6.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\6JYBXOQ.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\6XFSNDL.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\7EJ38SF.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\7FYB2CS.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\858EC9L.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\8CJVUS9.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\8M65R5M.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\8YS1K4A.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\9FHYN7D.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\9N3GI3G.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\9SS8GFX.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\AE0YOGQ.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\BZ3WG59.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\C1MK3U7.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\CJM3C93.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\CSCIN9R.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\D54JDUW.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\E3320O1.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\EMSMK8L.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\F1AGG8P.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\F7DTQ4A.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\FI9EIN0.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\FJ67S4F.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\FL0UIKT.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\FNUUMLJ.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\G6RZSEE.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\GY8YP8P.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\HEFMJDB.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\HO4GJG5.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\HW8FOPG.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\HWOWNI0.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\I0UEZAE.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\I1UQXZY.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\I8DGB1O.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\IDFYBOT.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\IIFNWZS.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\IS67MFY.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\JUNWTC1.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\KCA0C3G.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\KSOAHVH.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\KTXHYBI.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\LQUSQB1.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\LTGMAZJ.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\M9UIHMZ.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\MAZRG8A.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\MBLUE2P.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\MLNTN2C.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\MNGKVF4.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\MOMCDDC.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\MWAN5NF.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\MZR4VQM.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\N0JR55P.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\N2Q2XGV.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\NWME85L.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\OXC02F5.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\PPCZ55H.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\QPPUQR4.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\RHQAW5A.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\ROAF3J0.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\RSFGPQ0.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\RTBPYDT.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\S50ANYC.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\SPSL8SC.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\SRTHPEV.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\TE7BZG0.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\TJ5XXG1.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\TKBP9ZC.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\TR3C5UA.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\UD4HZMO.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\V8IAG8D.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\VIH1MP1.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\VL8067P.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\WKD6SSO.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\WNBXKNB.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\WU8KUON.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\XXQEXR8.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\Y1Q67WG.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\YAKPCAA.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\YNEDRBY.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\ZGAJ6BJ.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\ZV1I6C0.nii.gz"
+            ]
+        },
+        {
+            "image": [
+                "kidney_segdata\\imagesTs\\ZZVAHDG.nii.gz"
+            ]
+        }
+    ]
+}

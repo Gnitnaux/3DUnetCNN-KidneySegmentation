@@ -1,0 +1,8 @@
+nibabel
+numpy
+torch
+monai
+scipy
+pandas
+nilearn
+pillow
